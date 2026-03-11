@@ -1,0 +1,45 @@
+@model kutuphane.Models.Kategori
+@{
+    ViewData["Title"] = "Kategori Sil";
+}
+
+<div class="mb-4">
+    <h2>Kategori Sil</h2>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div asp-validation-summary="All" class="alert alert-danger @(ViewData.ModelState.IsValid ? "d-none" : "")"></div>
+
+        <p>Aşağıdaki kategoriyi silmek istediğinizden emin misiniz?</p>
+
+        <dl class="row">
+            <dt class="col-sm-3">Kategori Adı</dt>
+            <dd class="col-sm-9">@Model.Ad</dd>
+
+            <dt class="col-sm-3">Açıklama</dt>
+            <dd class="col-sm-9">@(Model.Aciklama ?? "—")</dd>
+
+            <dt class="col-sm-3">Kitap Sayısı</dt>
+            <dd class="col-sm-9">@(Model.Kitaplar?.Count ?? 0)</dd>
+        </dl>
+
+        @if (Model.Kitaplar != null && Model.Kitaplar.Any())
+        {
+            <div class="alert alert-warning">
+                Bu kategoriye bağlı <strong>@Model.Kitaplar.Count</strong> kitap var. Silmek için önce kitapları başka bir kategoriye taşıyın veya silin.
+            </div>
+        }
+
+        <form asp-action="Sil">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger"
+                        @(Model.Kitaplar != null && Model.Kitaplar.Any() ? "disabled" : "")>
+                    Evet, Sil
+                </button>
+                <a asp-action="Liste" class="btn btn-outline-secondary">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>

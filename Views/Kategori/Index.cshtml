@@ -1,0 +1,50 @@
+@model IEnumerable<kutuphane.Models.Kategori>
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Kategoriler</h2>
+        <p class="text-muted mb-0">Toplam @Model.Count() kategori</p>
+    </div>
+    <a asp-action="Olustur" class="btn btn-primary">Yeni Kategori</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card border-0 shadow-sm">
+        <div class="card-body text-center py-5 text-muted">
+            <p class="mb-0">Henüz kategori eklenmedi.</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Kategori Adı</th>
+                    <th>Açıklama</th>
+                    <th>Kitap Sayısı</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var kategori in Model)
+                {
+                    <tr>
+                        <td class="align-middle fw-semibold">@kategori.Ad</td>
+                        <td class="align-middle text-muted">@(kategori.Aciklama ?? "—")</td>
+                        <td class="align-middle">@(kategori.Kitaplar?.Count ?? 0)</td>
+                        <td class="align-middle text-end">
+                            <a asp-action="Duzenle" asp-route-id="@kategori.Id" class="btn btn-sm btn-outline-secondary me-1">Düzenle</a>
+                            <a asp-action="Sil" asp-route-id="@kategori.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
